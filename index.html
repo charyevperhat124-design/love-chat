@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Perhat ❤️ Love Chat</title>
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    margin:0;
+}
+.chat-box{
+    background:white;
+    width:350px;
+    height:500px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+}
+.header{
+    background:#ff4b7d;
+    color:white;
+    text-align:center;
+    padding:15px;
+    font-size:18px;
+}
+.messages{
+    flex:1;
+    padding:10px;
+    overflow-y:auto;
+}
+.message{
+    background:#ffe6ec;
+    padding:8px;
+    margin:5px 0;
+    border-radius:8px;
+}
+.input-area{
+    display:flex;
+    border-top:1px solid #ddd;
+}
+input{
+    flex:1;
+    border:none;
+    padding:10px;
+    outline:none;
+}
+button{
+    background:#ff4b7d;
+    color:white;
+    border:none;
+    padding:10px 15px;
+    cursor:pointer;
+}
+button:hover{
+    background:#ff2e63;
+}
+</style>
+</head>
+<body>
+
+<div class="chat-box">
+    <div class="header">
+        Perhat ❤️ Sevgilim
+    </div>
+    <div class="messages" id="messages"></div>
+    <div class="input-area">
+        <input type="text" id="messageInput" placeholder="Mesaj yaz...">
+        <button onclick="sendMessage()">Gönder</button>
+    </div>
+</div>
+
+<script>
+function sendMessage(){
+    let input = document.getElementById("messageInput");
+    let messageText = input.value;
+
+    if(messageText.trim() !== ""){
+        let messageDiv = document.createElement("div");
+        messageDiv.className = "message";
+        messageDiv.innerText = messageText;
+        document.getElementById("messages").appendChild(messageDiv);
+        input.value = "";
+    }
+}
+</script>
+
+</body>
+</html>
